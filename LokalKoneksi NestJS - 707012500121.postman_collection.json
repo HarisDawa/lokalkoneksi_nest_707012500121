@@ -1,0 +1,368 @@
+{
+  "info": {
+    "name": "LokalKoneksi NestJS - 707012500121",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token_budi",
+      "value": ""
+    },
+    {
+      "key": "token_andi",
+      "value": ""
+    },
+    {
+      "key": "kategori_id",
+      "value": "1"
+    },
+    {
+      "key": "pesanan_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Budi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Andi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Login Budi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json(); if (d.access_token) pm.collectionVariables.set('token_budi', d.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Andi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json(); if (d.access_token) pm.collectionVariables.set('token_andi', d.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Profil Budi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout Budi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": "{{base_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Kategori & Pesanan",
+      "item": [
+        {
+          "name": "Create Kategori",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_kategori\": \"Servis AC Panggilan\",\n  \"deskripsi\": \"Cuci AC, isi freon, dan perbaikan unit rumah tangga\",\n  \"tingkat_prioritas\": \"Tinggi\",\n  \"tarif_mulai\": 75000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/kategoris"
+          }
+        },
+        {
+          "name": "Get All Kategoris",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/kategoris"
+          }
+        },
+        {
+          "name": "Create Pesanan + Foto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "kategori_id",
+                  "value": "{{kategori_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "nama_pemesan",
+                  "value": "Ahmad Haris",
+                  "type": "text"
+                },
+                {
+                  "key": "lokasi_alamat",
+                  "value": "Jl. Buah Batu No. 10, Bandung",
+                  "type": "text"
+                },
+                {
+                  "key": "keterangan",
+                  "value": "Cuci AC ruang tamu dan cek freon unit 1 PK",
+                  "type": "text"
+                },
+                {
+                  "key": "estimasi_tarif",
+                  "value": "75000",
+                  "type": "text"
+                },
+                {
+                  "key": "foto",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{base_url}}/pesanans"
+          }
+        },
+        {
+          "name": "Get All Pesanans",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/pesanans"
+          }
+        },
+        {
+          "name": "Get Pesanan Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        },
+        {
+          "name": "Open Foto Pesanan",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}/foto"
+          }
+        },
+        {
+          "name": "Update Pesanan (_method=PATCH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "Mitra Menuju Lokasi",
+                  "type": "text"
+                },
+                {
+                  "key": "estimasi_tarif",
+                  "value": "85000",
+                  "type": "text"
+                },
+                {
+                  "key": "foto",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        },
+        {
+          "name": "Remove Foto (remove_foto=1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "remove_foto",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        },
+        {
+          "name": "Andi Update Pesanan Budi (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_andi}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        },
+        {
+          "name": "Andi Delete Pesanan Budi (403)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_andi}}"
+              }
+            ],
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        },
+        {
+          "name": "Delete Pesanan Budi (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": "{{base_url}}/pesanans/{{pesanan_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
